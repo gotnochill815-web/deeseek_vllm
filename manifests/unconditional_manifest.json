@@ -1,0 +1,12 @@
+{
+  "project": "deepseek_v4_flash_unconditional_vllm",
+  "experiment_name": "deepseek_v4_flash_unconditional",
+  "model": "deepseek-ai/DeepSeek-V4-Flash",
+  "generation_type": "unconditional",
+  "num_generations": 10000,
+  "base_seed": 42,
+  "seed_strategy": "base_seed + job_index",
+  "thinking": false,
+  "created_at": "2026-12-03T23:32:58.400048+00:00",
+  "job_manifest": "manifests\\unconditional_jobs.jsonl"
+}

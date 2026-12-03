@@ -1,0 +1,36 @@
+{
+    "project":  "deepseek_v4_flash_unconditional_vllm",
+    "experiment_name":  "deepseek_v4_flash_unconditional",
+    "seed":  42,
+    "model":  {
+                  "model_id":  "deepseek-ai/DeepSeek-V4-Flash",
+                  "trust_remote_code":  true,
+                  "dtype":  "auto"
+              },
+    "vllm":  {
+                 "tensor_parallel_size":  4,
+                 "max_model_len":  4096,
+                 "max_num_seqs":  32,
+                 "max_num_batched_tokens":  4096,
+                 "gpu_memory_utilization":  0.9,
+                 "enable_prefix_caching":  true,
+                 "kv_cache_dtype":  "fp8",
+                 "block_size":  256,
+                 "batch_size":  32,
+                 "minimum_gpu_vram_gb":  0,
+                 "cpu_offload_gb":  0
+             },
+    "generation":  {
+                       "num_generations":  10000,
+                       "temperature":  1.0,
+                       "top_p":  0.95,
+                       "max_new_tokens":  128,
+                       "do_sample":  true,
+                       "repetition_penalty":  1.0
+                   },
+    "paths":  {
+                  "generation_output":  "outputs/unconditional_10k.jsonl",
+                  "job_manifest":  "manifests/unconditional_jobs.jsonl",
+                  "manifest_metadata":  "manifests/unconditional_manifest.json"
+              }
+}
